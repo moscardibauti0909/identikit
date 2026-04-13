@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multimedia — Bautista Moscardi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ===== ETAPA 5: Posicionamiento estático ===== */
+
+    /* Layout principal: posicionamiento estático (position: static es el default) */
+    .multimedia-layout {
+      position: static;
+      padding: 10rem 8% 4rem;
+    }
+
+    .multimedia-header {
+      position: static;
+      margin-bottom: 4rem;
+    }
+
+    /* Grilla principal con posicionamiento estático */
+    .media-main-grid {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .media-card {
+      position: static;
+      border: 1px solid var(--gray-mid);
+      padding: 2.5rem;
+      transition: border-color 0.3s;
+    }
+
+    .media-card:hover {
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    .media-card-label {
+      position: static;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .media-card-title {
+      position: static;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .media-card iframe {
+      position: static;
+      width: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Fila inferior: una card ancha */
+    .media-bottom-row {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    /* Lista de canciones */
+    .playlist-list {
+      position: static;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .playlist-item {
+      position: static;
+      display: grid;
+      grid-template-columns: 2rem 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--gray-mid);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+
+    .playlist-item:hover { color: var(--white); }
+
+    .playlist-item:hover .track-num { color: var(--gold); }
+
+    .track-num {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: rgba(201,168,76,0.3);
+      transition: color 0.2s;
+    }
+
+    .track-name {
+      font-weight: 400;
+      color: inherit;
+    }
+
+    .track-artist {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .track-duration {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">B.M.</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="intereses.html">Intereses</a></li>
+      <li><a href="multimedia.html">Multimedia</a></li>
+      <li><a href="trivia.html">Trivia</a></li>
+    </ul>
+  </nav>
+
+  <div class="multimedia-layout">
+
+    <div class="multimedia-header">
+      <p class="section-label">Entretenimiento</p>
+      <h2 class="section-title">Mi <em>multimedia</em></h2>
+      <p class="section-text">
+        La música que escucho.
+      </p>
+    </div>
+
+    <!-- Grilla 2 columnas -->
+    <div class="media-main-grid">
+
+      <!-- Video YouTube -->
+      <div class="media-card">
+        <span class="media-card-label">Video Motivacional</span>
+        <p class="media-card-title">Video Favorito</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/uNN62f55EV0?si=gKA4YzMZmmOg9gF1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <!-- Spotify embed -->
+      <div class="media-card">
+        <span class="media-card-label">Música favorita</span>
+        <p class="media-card-title">Mi playlist de entreno</p>
+        <iframe
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DX76Wlfdnj7AP"
+          width="100%"
+          height="220"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+      </div>
+
+    </div>
+
+    <!-- Fila inferior: playlist manual -->
+    <div class="media-bottom-row">
+      <div class="media-card">
+        <span class="media-card-label">Lista de reproducción</span>
+        <p class="media-card-title">Tracks que no pueden faltar</p>
+        <ul class="playlist-list">
+          <li class="playlist-item">
+            <span class="track-num">01</span>
+            <div>
+              <div class="track-name">Blinding Lights</div>
+              <div class="track-artist">The Weeknd</div>
+            </div>
+            <span class="track-duration">3:20</span>
+          </li>
+          <li class="playlist-item">
+            <span class="track-num">02</span>
+            <div>
+              <div class="track-name">GODS</div>
+              <div class="track-artist">New West</div>
+            </div>
+            <span class="track-duration">3:42</span>
+          </li>
+          <li class="playlist-item">
+            <span class="track-num">03</span>
+            <div>
+              <div class="track-name">Lose Yourself</div>
+              <div class="track-artist">Eminem</div>
+            </div>
+            <span class="track-duration">5:26</span>
+          </li>
+          <li class="playlist-item">
+            <span class="track-num">04</span>
+            <div>
+              <div class="track-name">Eye of the Tiger</div>
+              <div class="track-artist">Survivor</div>
+            </div>
+            <span class="track-duration">4:04</span>
+          </li>
+          <li class="playlist-item">
+            <span class="track-num">05</span>
+            <div>
+              <div class="track-name">Thunderstruck</div>
+              <div class="track-artist">AC/DC</div>
+            </div>
+            <span class="track-duration">4:52</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- fin multimedia-layout -->
+
+  <footer class="footer">
+    <p>&copy; 2026 Bautista Moscardi — Diseño y Desarrollo Web</p>
+  </footer>
+
+</body>
+</html>

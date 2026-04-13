@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trivia — Bautista Moscardi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">B.M.</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="intereses.html">Intereses</a></li>
+      <li><a href="multimedia.html">Multimedia</a></li>
+      <li><a href="trivia.html">Trivia</a></li>
+    </ul>
+  </nav>
+
+  <!-- Trabajo creativo — Trivia -->
+  <section class="section" style="padding-top: 10rem;">
+    <p class="section-label">Juego interactivo</p>
+    <h2 class="section-title">Trivia: <em>¿Me conocés?</em></h2>
+    <p class="section-text">
+      Respondé estas preguntas y descubrí cuánto sabés sobre mí. Cinco preguntas, 
+      una sola oportunidad. ¿Estás Ready?
+    </p>
+
+    <div class="trivia-container">
+      <p class="trivia-progress" id="progress">Pregunta 1 de 5</p>
+      <p class="trivia-question" id="question">¿Qué carrera estudia Bautista?</p>
+      <ul class="trivia-options" id="options">
+        <li onclick="answer(this, false)">Comercio Internacional</li>
+        <li onclick="answer(this, true)">Comercio Electrónico</li>
+        <li onclick="answer(this, false)">Comercio Grafico</li>
+        <li onclick="answer(this, false)">Comercio Linguistico</li>
+      </ul>
+      <p class="trivia-feedback" id="feedback"></p>
+      <button class="btn-gold" id="next-btn" onclick="nextQuestion()" style="display:none; margin-top:1.5rem;">
+        Siguiente
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Bautista Moscardi — Diseño y Desarrollo Web</p>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: "¿Qué carrera estudia Bautista?",
+        opts: ["Comercio Internacional", "Comercio Electrónico", "Comercio Grafico", "Comercio Linguistico"],
+        correct: 1
+      },
+      {
+        q: "¿Cuál es el hobbie principal de Bautista?",
+        opts: ["Pesca", "Rugby", "Caza", "Pintar"],
+        correct: 2
+      },
+      {
+        q: "¿Qué actividad física practica Bautista?",
+        opts: ["Natación", "Ciclismo", "Tenis", "Gimnasio"],
+        correct: 3
+      },
+      {
+        q: "¿Cómo se llama el profesor de la materia?",
+        opts: ["Carlos Bellanti", "Emanuel Bellanti", "Lucas Bellanti", "Martín López"],
+        correct: 1
+      },
+      {
+        q: "¿Cuál es una pasión de Bautista además del deporte?",
+        opts: ["Cocina", "Pintura", "Música", "Fotografía"],
+        correct: 2
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function answer(el, isCorrect) {
+      if (answered) return;
+      answered = true;
+
+      const opts = document.querySelectorAll('.trivia-options li');
+      opts.forEach((li, i) => {
+        li.onclick = null;
+        if (i === questions[current].correct) li.classList.add('correct');
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('feedback').textContent = '✓ Correcto.';
+        el.classList.add('correct');
+      } else {
+        document.getElementById('feedback').textContent = '✗ Incorrecto.';
+        el.classList.add('wrong');
+      }
+
+      document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      current++;
+      answered = false;
+
+      if (current >= questions.length) {
+        showResult();
+        return;
+      }
+
+      const q = questions[current];
+      document.getElementById('progress').textContent = `Pregunta ${current + 1} de ${questions.length}`;
+      document.getElementById('question').textContent = q.q;
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const ul = document.getElementById('options');
+      ul.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const li = document.createElement('li');
+        li.textContent = opt;
+        li.onclick = function() { answer(this, i === q.correct); };
+        ul.appendChild(li);
+      });
+    }
+
+    function showResult() {
+      const container = document.querySelector('.trivia-container');
+      container.innerHTML = `
+        <p class="trivia-progress">Resultado final</p>
+        <p class="trivia-question">¡Trivia completada!</p>
+        <div class="trivia-score">${score} / ${questions.length}</div>
+        <p style="font-size:0.78rem; color:var(--text-muted); text-align:center; margin-bottom:2rem;">
+          ${score === 5 ? 'Perfecto. Me conocés muy bien.' :
+            score >= 3 ? 'Bien hecho. Sabés bastante sobre mí.' :
+            'Podés conocerme mejor navegando el sitio.'}
+        </p>
+        <div style="text-align:center;">
+          <a class="btn-gold" href="trivia.html">Reintentar</a>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
